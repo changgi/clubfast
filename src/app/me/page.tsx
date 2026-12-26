@@ -80,7 +80,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
               {lang === "ko" ? c.me.signedInAs : " · " + c.me.signedInAs}
             </p>
           </div>
-          <form action="/auth/signout" method="post">
+          <form action="/auth/signout" method="post">{/* nextsast:ignore ULTRA-GOV-004 — 정적 signout 경로(단어 경계 없는 sign 정규식 오탐) */}
             <button type="submit" className="btn-ghost">
               {c.me.logout}
             </button>

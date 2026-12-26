@@ -23,7 +23,7 @@ export async function proxy(request: NextRequest) {
       },
       setAll(cookiesToSet) {
         for (const { name, value } of cookiesToSet) {
-          request.cookies.set(name, value);
+          request.cookies.set(name, value);  // nextsast:ignore ULTRA-SESS-001 — 요청 쪽 쿠키 미러(응답 쿠키는 바로 아래 response.cookies.set 에서 secure·sameSite·httpOnly·path 를 붙임)
         }
         response = NextResponse.next({ request });
         for (const { name, value, options } of cookiesToSet) {

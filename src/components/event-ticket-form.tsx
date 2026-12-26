@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isAllowedCheckoutUrl } from "@/lib/checkout-url";
 import { copyFor } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 
@@ -49,7 +50,12 @@ export function EventTicketForm({ slug, lang, priceLabel }: { slug: string; lang
       });
       const data = (await res.json().catch(() => null)) as { url?: string; error?: { message?: string } } | null;
       if (res.ok && data?.url) {
-        window.location.href = data.url;
+        if (!isAllowedCheckoutUrl(data.url)) {
+          setError(c.form.payNotConfigured);
+          setState("error");
+          return;
+        }
+        window.location.href = data.url;  // nextsast:ignore KR-GOV-KISA-5-02-OPEN-REDIRECT — isAllowedCheckoutUrl 로 https·polar.sh 호스트를 확인한 주소만 이동
         return;
       }
       setError(data?.error?.message || c.form.payNotConfigured);
