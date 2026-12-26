@@ -33,10 +33,20 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!club) return { title: "clubfast" };
   const title = pick(club.title, lang);
   const description = pick(club.summary, lang);
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://clubfast.vercel.app").replace(/\/$/, "");
   return {
     title,
     description,
-    openGraph: { title, description, url: `/clubs/${club.slug}` },
+    alternates: { canonical: `/clubs/${club.slug}` },
+    openGraph: {
+      type: "website",
+      siteName: "clubfast",
+      title,
+      description,
+      url: `${appUrl}/clubs/${club.slug}`,
+      locale: lang === "en" ? "en_US" : "ko_KR",
+      images: [{ url: `${appUrl}/og.png`, width: 1200, height: 630, alt: title }],
+    },
   };
 }
 
