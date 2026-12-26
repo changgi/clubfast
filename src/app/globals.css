@@ -46,7 +46,7 @@
   --pine-deep: #163a2c;
   --pine-soft: #2c6a52;
   --pine-wash: #e3ebe5;
-  --ember: #b8431c;
+  --ember: #ac3e19;
   --ember-soft: #f3e2d8;
   --sand: #e6d6b8;
   --sand-deep: #c9b287;
@@ -182,6 +182,6 @@ body {
   color: #3a2f1c;
 }
 .tone-ember {
-  background-color: #b8431c;
+  background-color: #ac3e19;
   color: #fbf8f2;
 }
