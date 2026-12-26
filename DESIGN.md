@@ -25,7 +25,7 @@
 | `pine` | `#1E4D3B` | 주 액션·확정 상태 |
 | `pine-deep` | `#163A2C` | 호버·짙은 강조 |
 | `pine-wash` | `#E3EBE5` | 성공·확정 배지 배경 |
-| `ember` | `#B8431C` | FOMO(1자리 남음·마감 임박) |
+| `ember` | `#AC3E19` | FOMO(1자리 남음·마감 임박) |
 | `ember-soft` | `#F3E2D8` | FOMO 배지 배경 |
 | `sand` / `sand-deep` | `#E6D6B8` / `#C9B287` | 커버 톤·강조 점 |
 

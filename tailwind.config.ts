@@ -33,7 +33,7 @@ export default {
           wash: "#E3EBE5",
         },
         ember: {
-          DEFAULT: "#B8431C",
+          DEFAULT: "#AC3E19",
           soft: "#F3E2D8",
         },
         sand: {
