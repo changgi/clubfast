@@ -61,6 +61,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ko">
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}",
+          }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-[8px] focus:bg-pine focus:px-4 focus:py-2 focus:text-[13px] focus:text-paper-50"

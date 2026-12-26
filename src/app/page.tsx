@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ClubCard } from "@/components/club-card";
 import { Cover } from "@/components/cover";
+import { JsonLd } from "@/components/json-ld";
 import { LiveFeed } from "@/components/live-feed";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -16,6 +17,8 @@ import { copyFor, parseLang, pick, withLang } from "@/lib/i18n";
 import { getClubs, getEvents, getRecentFeed } from "@/lib/server/public";
 
 export const dynamic = "force-dynamic";
+
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "https://clubfast.vercel.app").replace(/\/$/, "");
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const sp = await searchParams;
@@ -42,6 +45,29 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "clubfast",
+            url: APP_URL,
+            inLanguage: lang === "en" ? "en" : "ko",
+            description: c.meta.description,
+          },
+          { "@context": "https://schema.org", "@type": "Organization", name: "clubfast", url: APP_URL },
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: clubs.map((club, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: pick(club.title, lang),
+              url: `${APP_URL}/clubs/${club.slug}`,
+            })),
+          },
+        ]}
+      />
       <SiteHeader lang={lang} />
       <main id="main">
         {/* Hero */}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApplyForm } from "@/components/apply-form";
 import { Cover } from "@/components/cover";
+import { JsonLd } from "@/components/json-ld";
 import { PreorderForm } from "@/components/preorder-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -54,8 +55,23 @@ export default async function ClubPage({ params, searchParams }: Props) {
   const progress = Math.min(100, Math.round((club.preorder_count / Math.max(1, club.preorder_target)) * 100));
   const seatPct = Math.min(100, Math.round((club.seats_taken / Math.max(1, club.capacity_max)) * 100));
 
+  const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "https://clubfast.vercel.app").replace(/\/$/, "");
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: pick(club.title, lang),
+          description: pick(club.summary, lang),
+          inLanguage: lang === "en" ? "en" : "ko",
+          url: `${APP_URL}/clubs/${club.slug}`,
+          provider: { "@type": "Organization", name: "clubfast", url: APP_URL },
+          offers: { "@type": "Offer", price: club.price_krw, priceCurrency: "KRW", availability: seatsLeft(club) > 0 ? "https://schema.org/InStock" : "https://schema.org/SoldOut" },
+          hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "P3M" },
+        }}
+      />
       <SiteHeader lang={lang} />
       <main id="main">
         <div className="wrap pt-8">
