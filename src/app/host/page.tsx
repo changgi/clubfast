@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { HostForm } from "@/components/host-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { copyFor, parseLang } from "@/lib/i18n";
+import { copyFor, parseLang, withLang } from "@/lib/i18n";
 
 export const metadata: Metadata = { title: "모임장 모집" };
 
@@ -35,6 +36,10 @@ export default async function HostPage({ searchParams }: { searchParams: Promise
                 </li>
               ))}
             </ol>
+
+            <Link href={withLang("/guide", lang)} className="btn-quiet mt-4">
+              {c.home.hostGuide}
+            </Link>
 
             <div className="mt-8 rounded-[14px] bg-pine-wash p-5 sm:p-6">
               <h3 className="font-serif text-[20px] leading-tight text-pine-deep">{c.host.whatYouGet}</h3>

@@ -9,11 +9,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     { href: "/#preorder", label: c.nav.clubs },
     { href: "/events", label: c.nav.events },
     { href: "/host", label: c.nav.host },
+    { href: "/guide", label: c.nav.guide },
     { href: "/me", label: c.nav.me },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-paper">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href={withLang("/", lang)} className="inline-flex min-h-[44px] items-center gap-2.5">
           <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">

@@ -274,6 +274,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                     </li>
                   ))}
                 </ul>
+                <Link href={withLang("/guide", lang)} className="btn-quiet mt-5 text-paper-50 decoration-paper-300 hover:text-paper-50 hover:decoration-paper-50">
+                  {c.home.hostGuide}
+                </Link>
               </div>
               <Link href={withLang("/host", lang)} className="btn-paper mt-8 shrink-0 lg:mt-0">
                 {c.home.hostCta}

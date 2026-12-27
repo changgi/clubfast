@@ -8,12 +8,13 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     { href: "/#preorder", label: c.nav.clubs },
     { href: "/events", label: c.nav.events },
     { href: "/host", label: c.nav.host },
+    { href: "/guide", label: c.nav.guide },
     { href: "/me", label: c.nav.me },
     { href: "/login", label: c.nav.login },
   ];
 
   return (
-    <footer className="mt-24 border-t border-line bg-paper-200">
+    <footer className="site-footer mt-24 border-t border-line bg-paper-200">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr]">
         <div className="max-w-md">
           <p className="font-serif text-[24px] leading-none text-ink">{c.brand}</p>
