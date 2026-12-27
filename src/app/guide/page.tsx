@@ -95,8 +95,8 @@ export default async function GuidePage({ searchParams }: Props) {
                   <h4 className="mt-6 border-t border-line pt-5 font-serif text-[18px] leading-tight text-ink">{c.guide.sessionsLabel}</h4>
                   <ol className="mt-3 flex flex-col">
                     {tpl.sessions.map((session, i) => (
-                      <li key={session.week.ko} className="grid grid-cols-[88px_1fr] gap-3 border-t border-line py-4 first:border-t-0">
-                        <p className="num pt-0.5 text-[12px] text-ink-mute">
+                      <li key={session.week.ko} className="grid grid-cols-[96px_1fr] gap-3 border-t border-line py-4 first:border-t-0">
+                        <p className="num break-keep pt-0.5 text-[12px] leading-[1.5] text-ink-mute">
                           {String(i + 1).padStart(2, "0")} · {pick(session.week, lang)}
                         </p>
                         <div>
