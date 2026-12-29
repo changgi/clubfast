@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — clubfast(Next.js 16 + Supabase + Polar 모임·클래스 마켓플레이스). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 22+ 와 npm 이 PATH 에 있고 npm ci 로 설치된 node_modules 가 있어야 한다). 게이트는 npm test(vitest run) — 3개 시험 파일 22검사. 실측(2026-12-29): Test Files 3 passed · Tests 22 passed · 0 failed.",
+  "root": "..",
+  "timeout": 180,
+  "cases": [
+    {
+      "id": "clean-vitest",
+      "why": "망가뜨리지 않은 상태에서 vitest 시험 3파일 22개가 모두 통과해 초록인가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [],
+      "gate": "npm test",
+      "expect": {
+        "exit": "zero",
+        "output_has": [
+          "22 passed"
+        ]
+      }
+    },
+    {
+      "id": "checkout-url-allowlist-opened",
+      "why": "isAllowedCheckoutUrl 의 polar.sh 호스트 허용 목록을 전부 허용으로 바꾸면(열린 리다이렉트 회귀 · KR-GOV-KISA-5-02-OPEN-REDIRECT) 시험이 0이 아닌 코드로 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/checkout-url.ts",
+          "find": "return host === \"polar.sh\" || host.endsWith(\".polar.sh\");",
+          "replace": "return true; // mutation — every host allowed"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "preorder-target-boundary-shifted",
+      "why": "isConfirmed 의 프리오더 목표 경계를 >=에서 >로 바꾸면(20명 도달해도 오픈 확정되지 않는 회귀) 시험이 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/format.ts",
+          "find": "club.preorder_count >= club.preorder_target",
+          "replace": "club.preorder_count > club.preorder_target"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "webhook-replay-window-removed",
+      "why": "server/polar.ts 웹훅 서명 검증에서 타임스탬프 재전송 창(5분)을 빼면(오래된 웹훅을 다시 재생해도 통과하는 회귀 · CWE-294) 시험이 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/server/polar.ts",
+          "find": "if (Math.abs(nowSeconds - timestamp) > toleranceSeconds) return false;",
+          "replace": "// replay window removed (mutation)"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "public-feed-name-unmasked",
+      "why": "공개 피드 이름 가림(maskName)이 두 글자 이름을 가리지 않게 바꾸면(신청자 이름 노출 회귀) 시험이 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/format.ts",
+          "find": "  if (chars.length === 2) return `${chars[0]}*`;",
+          "replace": "  if (chars.length === 2) return trimmed;"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}

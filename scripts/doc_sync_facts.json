@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README.md 와 저장소 실물(src/lib/seed-data.json · supabase/migrations · 시험 파일)에서 다시 잰 것만 적는다(2026-12-29).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "vitest-tests",
+      "project": "clubfast",
+      "label": "Vitest 시험 수 (src/**/*.test.ts — npm test)",
+      "value": "22",
+      "as_of": "2026-12-29",
+      "source": "README 「npm test # vitest 22개」 ↔ npm test → Test Files 3 passed · Tests 22 passed (0 failed)",
+      "stale": [
+        "vitest 15개",
+        "vitest 16개",
+        "vitest 21개",
+        "vitest 23개"
+      ],
+      "severity": "fail",
+      "why": "시험을 더하거나 빼면서 README 의 vitest 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;print(sum(1 for p in pathlib.Path('src').rglob('*.test.ts') for l in p.read_text(encoding='utf-8').splitlines() if l.strip().startswith('it(')))\""
+      }
+    },
+    {
+      "id": "preorder-target",
+      "project": "clubfast",
+      "label": "프리오더 오픈 목표 인원 (src/lib/seed-data.json clubs[].preorder_target)",
+      "value": "20",
+      "as_of": "2026-12-29",
+      "source": "README 「20명이 모이면 열려요」 · 「20명 도달 시 preorder_confirmed_at 자동 기록」 ↔ seed-data.json 네 클럽 모두 preorder_target = 20",
+      "stale": [
+        "18명이 모이면",
+        "25명이 모이면"
+      ],
+      "severity": "fail",
+      "why": "프리오더 목표 인원을 바꾸면서 README 문구를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import json;print(json.load(open('src/lib/seed-data.json'))['clubs'][0]['preorder_target'])\""
+      }
+    },
+    {
+      "id": "season-price",
+      "project": "clubfast",
+      "label": "시즌 클럽 가격 (src/lib/seed-data.json clubs[].price_krw)",
+      "value": "243,000",
+      "as_of": "2026-12-29",
+      "source": "README 「시즌 클럽(3개월·4회차 ₩243,000)」 ↔ seed-data.json 네 클럽 모두 price_krw = 243000",
+      "stale": [
+        "₩240,000",
+        "₩245,000",
+        "₩250,000"
+      ],
+      "severity": "fail",
+      "why": "시즌 클럽 가격을 바꾸면서 README 금액을 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import json;print(json.load(open('src/lib/seed-data.json'))['clubs'][0]['price_krw'])\""
+      }
+    },
+    {
+      "id": "oneday-price",
+      "project": "clubfast",
+      "label": "원데이 이벤트 가격 (src/lib/seed-data.json events[kind=oneday].price_krw)",
+      "value": "39,000",
+      "as_of": "2026-12-29",
+      "source": "README 「원데이 이벤트(₩39,000)」 ↔ seed-data.json 원데이 4개 모두 price_krw = 39000",
+      "stale": [
+        "₩37,000",
+        "₩41,000",
+        "₩45,000"
+      ],
+      "severity": "fail",
+      "why": "원데이 가격을 바꾸면서 README 금액을 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import json;print(next(e['price_krw'] for e in json.load(open('src/lib/seed-data.json'))['events'] if e['kind']=='oneday'))\""
+      }
+    },
+    {
+      "id": "capacity-range",
+      "project": "clubfast",
+      "label": "시즌 클럽 정원 범위 (capacity_min~capacity_max)",
+      "value": "7~15",
+      "as_of": "2026-12-29",
+      "source": "README 「정원 7~15명의 시즌 클럽」 ↔ seed-data.json capacity_min 최솟값 7 · capacity_max 최댓값 15",
+      "stale": [
+        "정원 6~14명",
+        "정원 8~16명"
+      ],
+      "severity": "fail",
+      "why": "클럽 정원을 바꾸면서 README 범위를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import json;c=json.load(open('src/lib/seed-data.json'))['clubs'];print(str(min(x['capacity_min'] for x in c))+chr(126)+str(max(x['capacity_max'] for x in c)))\"",
+        "pattern": "([0-9]+~[0-9]+)"
+      }
+    },
+    {
+      "id": "tables",
+      "project": "clubfast",
+      "label": "club_ 접두 테이블 수 (supabase/migrations/0001_clubfast_init.sql)",
+      "value": "7",
+      "as_of": "2026-12-29",
+      "source": "README 「club_ 접두어 테이블 7개」 ↔ 0001_clubfast_init.sql 의 create table 7개 (club_clubs·club_events·club_preorders·club_applications·club_event_orders·club_hosts·club_polar_events)",
+      "stale": [
+        "테이블 6개",
+        "테이블 8개"
+      ],
+      "severity": "fail",
+      "why": "테이블을 더하거나 빼면서 README 의 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "supabase/migrations/0001_clubfast_init.sql",
+        "pattern": "create table if not exists public\\.club_"
+      }
+    },
+    {
+      "id": "migrations",
+      "project": "clubfast",
+      "label": "Supabase 마이그레이션 수 (supabase/migrations/*.sql)",
+      "value": "2",
+      "as_of": "2026-12-29",
+      "source": "README 「0001_clubfast_init.sql → 0002_clubfast_seed.sql」 ↔ supabase/migrations/*.sql = 2개",
+      "stale": [
+        "0001~0003",
+        "3 migrations"
+      ],
+      "severity": "fail",
+      "why": "마이그레이션을 더하거나 빼면서 README 의 범위를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "file_count",
+        "path": "supabase/migrations/*.sql"
+      }
+    }
+  ]
+}

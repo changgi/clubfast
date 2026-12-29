@@ -38,7 +38,7 @@
 npm install
 cp .env.example .env.local   # 값을 채웁니다
 npm run dev                  # http://localhost:3000
-npm test                     # vitest 15개
+npm test                     # vitest 22개
 npm run lint && npm run typecheck
 npm run build
 ```
@@ -51,3 +51,10 @@ Supabase migration: `supabase/migrations/0001_clubfast_init.sql` → `0002_clubf
 공용 Supabase 프로젝트(`shipfast-ai`)에 `club_` 접두어 테이블 7개만 만듭니다: `club_clubs` · `club_events` ·
 `club_preorders` · `club_applications` · `club_event_orders` · `club_hosts` · `club_polar_events`.
 모든 테이블 RLS ON, 공개 읽기는 `club_clubs`·`club_events`만, 쓰기는 서비스 롤 서버 라우트에서만 일어납니다.
+
+## 게이트 (자기시험 · 문서 수치)
+
+`.github/workflows/ci.yml` — push·PR `main` 마다 lint·typecheck·test·build 뒤 두 게이트 단계를 돌립니다(Node 22 · Python 3.12).
+
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 코드에 결함을 넣어 `npm test`(vitest 3파일 22검사)가 실제로 0이 아닌 코드로 멈추는지 5케이스(깨끗한 상태 + Polar 체크아웃 URL 허용 목록 제거 · 프리오더 목표 경계 제거 · Polar 웹훅 재전송 창 제거 · 공개 피드 이름 가림 제거)
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README.md 의 수치를 저장소 실물과 대조 — Vitest **22**검사 · 프리오더 목표 **20**명 · 시즌 클럽 **₩243,000** · 원데이 **₩39,000** · 정원 **7~15**명 · `club_` 테이블 **7**개 · 마이그레이션 **2**개
