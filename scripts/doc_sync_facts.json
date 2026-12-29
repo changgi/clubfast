@@ -18,14 +18,19 @@
       "id": "vitest-tests",
       "project": "clubfast",
       "label": "Vitest 시험 수 (src/**/*.test.ts — npm test)",
-      "value": "22",
+      "value": "36",
       "as_of": "2026-12-29",
-      "source": "README 「npm test # vitest 22개」 ↔ npm test → Test Files 3 passed · Tests 22 passed (0 failed)",
+      "source": "README 「npm test # vitest 36개」 ↔ npm test → Test Files 4 passed · Tests 36 passed (0 failed)",
       "stale": [
         "vitest 15개",
         "vitest 16개",
         "vitest 21개",
-        "vitest 23개"
+        "vitest 23개",
+        "22개",
+        "22 tests",
+        "22/22",
+        "22검사",
+        "**22**"
       ],
       "severity": "fail",
       "why": "시험을 더하거나 빼면서 README 의 vitest 수를 안 고치면 어긋난다.",
