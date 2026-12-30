@@ -23,6 +23,18 @@ export function withLang(href: string, lang: Lang): string {
   return `${href}${href.includes("?") ? "&" : "?"}lang=en`;
 }
 
+/**
+ * Login-gate URL for an anonymous visit to a protected page.
+ * Keeps the English locale both on the login page (`lang=en`) and in `next`,
+ * so an English visitor at /me?lang=en is not dropped to Korean /login?next=%2Fme.
+ */
+export function loginPath(lang: Lang, nextPath = "/me"): string {
+  const params = new URLSearchParams();
+  params.set("next", lang === "en" ? withLang(nextPath, "en") : nextPath);
+  if (lang === "en") params.set("lang", "en");
+  return `/login?${params.toString()}`;
+}
+
 const ko = {
   brand: "clubfast",
   nav: {

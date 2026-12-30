@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "_note": "게이트 결함 주입 자기시험 스펙 — clubfast(Next.js 16 + Supabase + Polar 모임·클래스 마켓플레이스). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 22+ 와 npm 이 PATH 에 있고 npm ci 로 설치된 node_modules 가 있어야 한다). 게이트는 npm test(vitest run) — 4개 시험 파일 36검사. 실측(2026-12-29): Test Files 4 passed · Tests 36 passed · 0 failed.",
+  "_note": "게이트 결함 주입 자기시험 스펙 — clubfast(Next.js 16 + Supabase + Polar 모임·클래스 마켓플레이스). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 22+ 와 npm 이 PATH 에 있고 npm ci 로 설치된 node_modules 가 있어야 한다). 게이트는 npm test(vitest run) — 5개 시험 파일 40검사. 실측(2026-12-30): Test Files 5 passed · Tests 40 passed · 0 failed.",
   "root": "..",
   "timeout": 180,
   "cases": [
     {
       "id": "clean-vitest",
-      "why": "망가뜨리지 않은 상태에서 vitest 시험 3파일 22개가 모두 통과해 초록인가",
+      "why": "망가뜨리지 않은 상태에서 vitest 시험 5파일 40개가 모두 통과해 초록인가",
       "requires": [
         "command:npm",
         "file:node_modules/vitest/vitest.mjs"
@@ -16,7 +16,7 @@
       "expect": {
         "exit": "zero",
         "output_has": [
-          "36 passed"
+          "40 passed"
         ]
       }
     },

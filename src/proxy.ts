@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { loginPath, parseLang } from "@/lib/i18n";
 import {
   applySecurityHeaders,
   blockedResponse,
@@ -64,10 +65,9 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    const loginUrl = request.nextUrl.clone();
-    loginUrl.pathname = "/login";
-    loginUrl.search = "";
-    loginUrl.searchParams.set("next", "/me");
+    // 언어 보존: /me?lang=en → /login?next=%2Fme%3Flang%3Den&lang=en (한국어는 /login?next=%2Fme)
+    const lang = parseLang(request.nextUrl.searchParams.get("lang") ?? undefined);
+    const loginUrl = new URL(loginPath(lang), request.nextUrl.origin);
     return applySecurityHeaders(NextResponse.redirect(loginUrl));
   }
 
