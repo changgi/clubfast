@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatDate, formatKRW } from "@/lib/format";
-import { copyFor, parseLang, pick, withLang } from "@/lib/i18n";
+import { copyFor, loginPath, parseLang, pick, withLang } from "@/lib/i18n";
 import { getClubs, getEvents } from "@/lib/server/public";
 import { getCurrentUser, getSupabaseServerClient } from "@/lib/server/session";
 
@@ -30,7 +30,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
 
   const user = await getCurrentUser();
   if (!user) {
-    redirect(`/login?next=/me${lang === "en" ? "&lang=en" : ""}`);
+    redirect(loginPath(lang));
   }
 
   const supabase = await getSupabaseServerClient();
